@@ -32,14 +32,14 @@ jobs:
         # We recommend specifying a fixed version, i.e. @v8
         # Docs: https://docs.github.com/actions/using-workflows/workflow-syntax-for-github-actions#example-using-versioned-actions
         if: ${{ steps.refactored.outputs.status == 'disabled' }}
-        uses: readmeio/rdme@v9
+        uses: readmeio/rdme@v12
         with:
           rdme: openapi petstore.json --key=${{ secrets.README_API_KEY }} --id=${{ secrets.README_API_DEFINITION_ID }}
 
       # If project is successfully migrated, run v10 action
       - name: Run rdme@10
         if: ${{ steps.refactored.outputs.migrated == 'successful' && steps.refactored.outputs.status == 'enabled' }}
-        uses: readmeio/rdme@v10
+        uses: readmeio/rdme@v12
         with:
           rdme: openapi upload petstore.json --key=${{ secrets.README_API_KEY }} --legacy-id=${{ secrets.README_API_DEFINITION_ID }}
 
